@@ -21,11 +21,11 @@ class ComponentTestsPlugin implements Plugin<Project> {
         }
 
         project.configurations {
-            componentTestCompile.extendsFrom testCompile
-            componentTestRuntime.extendsFrom testRuntime
+            componentTestImplementation.extendsFrom testImplementation
+            componentTestRuntimeOnly.extendsFrom testRuntimeOnly
         }
 
-		project.eclipse.classpath.plusConfigurations << project.configurations.componentTestCompile
+		project.eclipse.classpath.plusConfigurations << project.configurations.componentTestCompileClasspath
 
         project.task("componentTest", type: Test) {
             testClassesDirs = project.sourceSets.componentTest.output.classesDirs

@@ -1,5 +1,10 @@
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.FileCollection
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputFiles
+import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.jsonschema2pojo.GenerationConfig
 import org.jsonschema2pojo.Jsonschema2Pojo
@@ -7,11 +12,23 @@ import org.jsonschema2pojo.DefaultGenerationConfig
 
 class FtgoJSONSchemaToPojoCodeGen  extends DefaultTask {
 
+    @InputFiles
+    @PathSensitive(PathSensitivity.RELATIVE)
     FileCollection source
+
+    @Input
     String targetPackage;
+
+    @Input
     boolean includeAdditionalProperties;
+
+    @Input
     boolean generateBuilders
+
+    @Input
     boolean useLongIntegers
+
+    @OutputDirectory
     File targetDirectory
 
     @TaskAction
