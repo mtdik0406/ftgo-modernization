@@ -1,7 +1,6 @@
 buildscript {
     repositories {
         mavenCentral()
-        jcenter()
     }
     dependencies {
         classpath "org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}"
@@ -29,7 +28,6 @@ subprojects {
         eventuateMavenRepoUrl.split('[ ,]').each { repoUrl -> maven { url repoUrl.trim() } }
 
         mavenCentral()
-        jcenter()
 
         maven {
             url 'https://jitpack.io'
@@ -45,7 +43,7 @@ subprojects {
 
         implementation(platform("io.eventuate.platform:eventuate-platform-dependencies:$eventuatePlatformVersion"))
         constraints {
-                compile ("io.netty:netty-codec-http2") {
+                implementation ("io.netty:netty-codec-http2") {
                     version {
                         strictly("4.1.72.Final")
                     }

@@ -1,6 +1,8 @@
+apply plugin: "java-library"
+
 dependencies {
 
-    compile "io.eventuate.tram.sagas:eventuate-tram-sagas-spring-participant"
-    compile project(":ftgo-common")
+    api "io.eventuate.tram.sagas:eventuate-tram-sagas-spring-participant"
+    api project(":ftgo-common")
 
 }

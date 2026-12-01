@@ -21,11 +21,11 @@ class IntegrationTestsPlugin implements Plugin<Project> {
         }
 
         project.configurations {
-            integrationTestCompile.extendsFrom testCompile
-            integrationTestRuntime.extendsFrom testRuntime
+            integrationTestImplementation.extendsFrom testImplementation
+            integrationTestRuntimeOnly.extendsFrom testRuntimeOnly
         }
 
-        project.eclipse.classpath.plusConfigurations << project.configurations.integrationTestCompile
+        project.eclipse.classpath.plusConfigurations << project.configurations.integrationTestCompileClasspath
 
         project.task("integrationTest", type: Test) {
             testClassesDirs = project.sourceSets.integrationTest.output.classesDirs

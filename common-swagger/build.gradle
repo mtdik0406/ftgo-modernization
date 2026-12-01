@@ -1,3 +1,5 @@
+apply plugin: "java-library"
+
 dependencies {
-    compile "io.eventuate.util:eventuate-util-spring-swagger"
+    api "io.eventuate.util:eventuate-util-spring-swagger"
 }
